@@ -1,0 +1,11 @@
+ROGII Wellbore Curve Tracing
+Copyright 2026 ahoirg
+
+This repository contains detector code adapted from Matvey Varfolomeev's
+ROGII Curve-PQ package, and short sections adapted from the competition
+organisers' baseline notebook. Both sources use the Apache License 2.0.
+See THIRD_PARTY.md for the files and the changes.
+
+The notice of the detector package reads:
+
+Simon Makumi: ROGII U-Net + Pixel Embeddings, Kaggle notebook v3, graph and pretrained weights. Aeterna Data AI ML Research / Moran Zavdi: frozen network loader and graph filters, ROGII-Wellbore-curves-recognition @ ba18bea41c86de091a9bfd286cfabb3c8007164e (Apache 2.0). ROGII/asimandia: source images and evaluation. Additional slab linking and campaign runner are original.

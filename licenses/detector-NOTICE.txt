@@ -1,0 +1,1 @@
+Simon Makumi: ROGII U-Net + Pixel Embeddings, Kaggle notebook v3, graph and pretrained weights. Aeterna Data AI ML Research / Moran Zavdi: frozen network loader and graph filters, ROGII-Wellbore-curves-recognition @ ba18bea41c86de091a9bfd286cfabb3c8007164e (Apache 2.0). ROGII/asimandia: source images and evaluation. Additional slab linking and campaign runner are original.
