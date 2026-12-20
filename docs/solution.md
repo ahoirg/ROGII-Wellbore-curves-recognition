@@ -51,5 +51,6 @@ The neural networks trained on batches 1–11. The selection models used five fo
 | Black and white | 31 | 0.8777 | 0.8777 |
 | **Weighted local score** | **415** | **0.8850** | **0.8869** |
 | **Public leaderboard** | **300** | **0.8875** | **0.8899** |
+| **Private leaderboard** | **700** | **0.8937** | **0.8960** |
 
-I selected both runs for final evaluation. The alternative without consensus preserved a simpler decision rule in case the RGB-specific choice did not generalise. All leaderboard figures here are public. The [experiment log](experiments.md) explains the uncertainty and the effect on missed and spurious curves.
+I selected both runs for final evaluation. The alternative without consensus preserved a simpler decision rule in case the RGB-specific choice did not generalise. The six-editor run gave the final private score of 0.8960, 66th of 725 teams. The [experiment log](experiments.md) explains the uncertainty and the effect on missed and spurious curves.

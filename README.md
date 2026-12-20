@@ -2,7 +2,6 @@
 
 Digitising scanned well logs means following each measurement as a separate line, even when two lines cross or the ink disappears. This repository presents my solution to the [ROGII Wellbore curves recognition competition](https://www.kaggle.com/competitions/rogii-2-wellbore-curve-tracing) on Kaggle.
 
-**0.8899 public Curve-PQ** · **0.8869 weighted validation Curve-PQ** · **415 validation wells**
 
 ![A synthetic well log and seven traced curves with a magnified view of a crossing](./docs/figures/hero.png)
 
@@ -10,18 +9,21 @@ Digitising scanned well logs means following each measurement as a separate line
 
 The biggest early error was grouping pixels into the wrong curves. I trained a U-Net to predict a vector for each foreground pixel so that a tracer could distinguish neighbouring lines. I then combined those traces with whole-chart and lane detectors. A LightGBM model estimated when adding, removing or replacing a curve would improve the score.
 
-![Public scores of all 27 submissions, rising from 0.4229 to 0.8899](docs/figures/score_all.png)
+![Public and private scores of all 27 submissions, rising to 0.8899 public and 0.8960 private](docs/figures/score_all.png)
 
-| Milestone | Public Curve-PQ |
-|---|---:|
-| Organisers’ baseline | 0.4229 |
-| Identity embeddings, run-graph tracing and pruning | 0.6635 |
-| Colour tracks and overlap counts | 0.8005 |
-| Learned editing with ResNet and ConvNeXt detectors | 0.8830 |
-| Depth context, median fusion and section cuts | 0.8875 |
-| Six-editor consensus on RGB scans and wider fusion | **0.8899** |
+> [!NOTE]
+> **Public and private scores.** Kaggle split the 1,000 test wells into two parts. The public leaderboard used about 30% of them (300 wells) and was visible during the competition. The private leaderboard used the other 70% (700 wells). It was revealed only after the deadline and decided the final ranking, using the two submissions I selected.
 
-The public leaderboard covered 300 wells. Validation used batch 12, weighted by scan type. The [solution](docs/solution.md) explains the final pipeline. The [experiment notes](docs/experiments.md) cover all 27 submissions, error analysis and ideas that failed.
+| Milestone | Public Curve-PQ | Private Curve-PQ |
+|---|---:|---:|
+| Organisers’ baseline | 0.4229 | 0.4511 |
+| Identity embeddings, run-graph tracing and pruning | 0.6635 | 0.6773 |
+| Colour tracks and overlap counts | 0.8005 | 0.8322 |
+| Learned editing with ResNet and ConvNeXt detectors | 0.8830 | 0.8890 |
+| Depth context, median fusion and section cuts | 0.8875 | 0.8937 |
+| Six-editor consensus on RGB scans and wider fusion | **0.8899** | **0.8960** |
+
+Validation used batch 12, weighted by scan type. The [solution](docs/solution.md) explains the final pipeline. The [experiment notes](docs/experiments.md) cover all 27 submissions, error analysis and ideas that failed.
 
 ## Run a small example
 
